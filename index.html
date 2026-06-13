@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>自律成長する思考リポジトリ — 全容</title>
+<style>
+body{font-family:"Inter","Noto Sans JP","Yu Gothic",sans-serif;background:#FAF7F0;color:#1A1A1A;margin:0;padding:40px 56px;line-height:1.8;max-width:1080px}
+h1{font-size:24px;margin:0 0 6px} .sub{color:#73716C;font-size:13px;margin-bottom:30px}
+h2{font-size:18px;margin:48px 0 12px;border-left:4px solid #C9982A;padding-left:12px}
+h3{font-size:15px;margin:26px 0 6px;color:#23272E}
+p{font-size:14px;max-width:920px;margin:10px 0}
+p.note{font-size:13px;color:#73716C;max-width:920px}
+svg{display:block;background:#FFFFFF;border:1px solid #E7E2D6;border-radius:10px;margin:14px 0}
+table{border-collapse:collapse;font-size:13px;margin:14px 0;background:#FFFFFF}
+th{background:#23272E;color:#FFFFFF;padding:8px 14px;text-align:left;font-weight:700}
+td{border:1px solid #E7E2D6;padding:8px 14px;vertical-align:top}
+td.k{font-weight:700;white-space:nowrap;background:#F4EFE3}
+ul{font-size:14px;max-width:920px;padding-left:1.4em}
+li{margin:6px 0}
+li b{color:#23272E}
+.todo li{margin:4px 0;font-size:13.5px}
+.todo .grp{font-weight:700;color:#9A3526;list-style:none;margin:16px 0 6px -1.4em;font-size:14px}
+.quote{border-left:3px solid #C9982A;background:#FFFFFF;padding:10px 18px;margin:18px 0;font-size:13.5px;color:#3C4147;max-width:880px;border-radius:0 8px 8px 0}
+.tag{display:inline-block;background:#F4EFE3;border:1px solid #C9982A;border-radius:6px;padding:1px 9px;font-size:11.5px;font-weight:700;color:#7A5C14;margin-right:6px}
+a{color:#9A3526}
+ul.ask{font-size:14px;max-width:920px} ul.ask li{margin:8px 0}
+footer{margin-top:56px;padding-top:14px;border-top:1px solid #E7E2D6;font-size:12px;color:#73716C}
+</style>
+</head>
+<body>
+
+<h1>自律成長する思考リポジトリ</h1>
+<div class="sub" style="font-size:14px;color:#3C4147;margin-bottom:8px">人と複数 LLM が、文脈を失わず矛盾を構造で解消しながら育てる文書基盤</div>
+<div class="sub">構造の全容・狙い・効果・機序　｜　2026-06-13　｜　執筆: Fable 5 ／ 監修・確定: Noly</div>
+
+<h2>§1　これは何か</h2>
+<p>一人の思考者と、入れ替わり現れる複数の LLM が、数日で使い捨てるような短期的な文書管理ではなく、数週間から数か月、あるいは数年の長期間にわたって文脈を保ちながら成長させていくための文書リポジトリである。LLM はセッションが切れれば忘れ、文脈が圧縮されれば議論を失い、モデルが交代すれば人格ごと変わる。本リポジトリはこの三つの断絶を<b>ファイル構造</b>で跨ぎ、知能を増やすのではなく<b>漏らさない</b>。知覚される知能の大半は文脈保持力だからだ。文書は木構造ではなく<b>多対多の参照（シナプス）</b>で結ばれ、関連知識を必要なときに手繰り寄せる。これが名前の由来でもある。</p>
+<p>実地の試金石は 2026-06-12 の <a href="https://www.anthropic.com/news/fable-mythos-access">Fable 5 停止（米政府指令）</a>だった。ディレクター役が突然退場しても、正本・台帳・申し送りが床を支えれば後継が同じ位置から再開できる。交代の有無にかかわらず、構造は継続性を支える（実証は §6）。</p>
+
+<h2>§2　構造 — 七つの系統</h2>
+<p class="note">物理的には 1 つのフォルダ（Markdown 中心 + 検査スクリプト）。機能で七系統に分かれる（「対話」は系統ではなく思考の現場）。各系統が「何であるか」をここに、①②③ の詳細は直後の図版 A・B・C に置く。運用（開始・途上・終了シーケンス）と狙い・機序・効果は後続節に置く。</p>
+
+<svg viewBox="0 0 980 650" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>本システムの構造 — 七つの系統（三層）</title>
+  <desc>最外の点線枠が⑥機械検査、上辺が⑤行動規律、下辺が⑦矯正学習。内側の核に①正本管理・②思考統合・③思考状態・④記憶継承と中心の対話を置く。制御層が核を囲む三層構成。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#50565D"/></marker>
+    <marker id="arg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C9982A"/></marker>
+  </defs>
+
+  <rect x="14" y="46" width="952" height="586" rx="16" fill="none" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5"/>
+  <rect x="26" y="32" width="430" height="28" rx="8" fill="#6B7280"/>
+  <text x="38" y="51" font-size="10.5" font-weight="700" fill="#FFFFFF">⑥ 機械検査系統：全工程を常時監視</text>
+
+  <rect x="68" y="72" width="870" height="46" rx="10" fill="#23272E"/>
+  <text x="503" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">⑤ 行動規律系統｜規律で全体を統べる（CLAUDE.md・恒久ルール）</text>
+
+  <rect x="68" y="146" width="870" height="362" rx="12" fill="#FCFAF5" stroke="#E7E2D6" stroke-width="1.5"/>
+  <text x="84" y="167" font-size="10" fill="#9A3526" font-weight="700">核（思考の実体）＝ ①②③④ ＋ 対話</text>
+
+  <rect x="401" y="178" width="204" height="52" rx="12" fill="#F4EFE3" stroke="#C9982A" stroke-width="2.5"/>
+  <text x="503" y="200" text-anchor="middle" font-size="12.5" font-weight="700">対話（思考の現場）</text>
+  <text x="503" y="218" text-anchor="middle" font-size="9" fill="#73716C">思考の跳躍 ⇄ LLM の構造化</text>
+
+  <rect x="88" y="264" width="252" height="104" rx="10" fill="#FFFFFF" stroke="#23272E" stroke-width="2"/>
+  <text x="214" y="290" text-anchor="middle" font-size="12.5" font-weight="700">① 正本管理系統（三つ巴）</text>
+  <text x="214" y="314" text-anchor="middle" font-size="10" fill="#3C4147">Blue・Green・Yellow の相互拘束</text>
+  <text x="214" y="330" text-anchor="middle" font-size="10" fill="#3C4147">（最強なし）</text>
+  <text x="214" y="354" text-anchor="middle" font-size="9.5" fill="#9A3526" font-weight="700">詳細 → 図版 A</text>
+
+  <rect x="377" y="264" width="252" height="104" rx="10" fill="#FFFFFF" stroke="#23272E" stroke-width="2"/>
+  <text x="503" y="290" text-anchor="middle" font-size="12.5" font-weight="700">② 思考統合系統（シナプス）</text>
+  <text x="503" y="314" text-anchor="middle" font-size="10" fill="#3C4147">文書間の参照を機械化</text>
+  <text x="503" y="330" text-anchor="middle" font-size="10" fill="#3C4147">（段落 → 冒頭 → 参照マップ）</text>
+  <text x="503" y="354" text-anchor="middle" font-size="9.5" fill="#9A3526" font-weight="700">詳細 → 図版 B</text>
+
+  <rect x="666" y="264" width="252" height="104" rx="10" fill="#FFFFFF" stroke="#23272E" stroke-width="2"/>
+  <text x="792" y="290" text-anchor="middle" font-size="12.5" font-weight="700">③ 思考状態系統</text>
+  <text x="792" y="314" text-anchor="middle" font-size="10" fill="#3C4147">ステート管理 ＋ ToDo 管理</text>
+  <text x="792" y="330" text-anchor="middle" font-size="10" fill="#3C4147">（直すべき箇所／やる作業）</text>
+  <text x="792" y="354" text-anchor="middle" font-size="9.5" fill="#9A3526" font-weight="700">詳細 → 図版 C</text>
+
+  <rect x="377" y="388" width="252" height="96" rx="10" fill="#FFFFFF" stroke="#23272E" stroke-width="2"/>
+  <text x="503" y="414" text-anchor="middle" font-size="12.5" font-weight="700">④ 記憶継承系統</text>
+  <text x="503" y="438" text-anchor="middle" font-size="10" fill="#3C4147">セッション記録・申し送り・中間 memo</text>
+  <text x="503" y="456" text-anchor="middle" font-size="10" fill="#73716C">前回の自分を再構成（継続）</text>
+
+  <rect x="68" y="536" width="870" height="44" rx="10" fill="#FFFFFF" stroke="#23272E" stroke-width="2"/>
+  <text x="503" y="563" text-anchor="middle" font-size="12.5" font-weight="700">⑦ 矯正学習系統｜違反・フィードバックを集めて ⑤ へ昇格</text>
+
+  <line x1="503" y1="118" x2="503" y2="144" stroke="#50565D" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="513" y="135" font-size="9" fill="#73716C">行動を拘束</text>
+  <line x1="503" y1="508" x2="503" y2="534" stroke="#50565D" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="513" y="525" font-size="9" fill="#73716C">失敗を集める</text>
+  <path d="M68 558 L42 558 L42 95 L66 95" fill="none" stroke="#C9982A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+  <text x="26" y="330" font-size="9" fill="#C9982A" font-weight="700" transform="rotate(-90 26 330)">昇格（規律化）</text>
+
+  <line x1="445" y1="230" x2="224" y2="262" stroke="#50565D" stroke-width="1.8" marker-end="url(#ar)"/>
+  <text x="312" y="250" font-size="8.5" fill="#73716C">焼き込む（承認制）</text>
+  <line x1="503" y1="230" x2="503" y2="262" stroke="#C9982A" stroke-width="1.8" marker-end="url(#arg)"/>
+  <text x="511" y="252" font-size="8.5" fill="#C9982A" font-weight="700">参照</text>
+  <line x1="561" y1="230" x2="784" y2="262" stroke="#50565D" stroke-width="1.8" marker-end="url(#ar)"/>
+  <text x="694" y="250" font-size="8.5" fill="#73716C">発見を起票</text>
+</svg>
+
+<table>
+<tr><th>系統</th><th>実体</th><th>一言</th></tr>
+<tr><td class="k">① 正本管理</td><td>docs/ の色レイヤー（White / Blue / Green / Yellow / Red / Memo）</td><td>知識の置き場。Blue・Green・Yellow は相互拘束の三つ巴（詳細 → 図版 A）</td></tr>
+<tr><td class="k">② 思考統合</td><td>シナプスマップ・埋め込み参照・インデックス・近傍トリガー・検索エンジン</td><td>文書を多対多で結び、関連知識の想起を機械化（詳細 → 図版 B）</td></tr>
+<tr><td class="k">③ 思考状態</td><td>記録台帳 R-xxxx・確度ラベル・関心ノードマップ T-xxx・issues/・deprecated/・ToDo 管理</td><td>ステート管理（直すべき箇所）と ToDo 管理（やる作業）を別建てで持つ（詳細 → 図版 C）</td></tr>
+<tr><td class="k">④ 記憶継承</td><td>.auto-memory/（セッション記録・申し送り・中間 memo）+ モデルのメモリ</td><td>セッションとモデルを跨ぐ継続</td></tr>
+<tr><td class="k">⑤ 行動規律</td><td>CLAUDE.md・恒久ルール群（圧縮対策プロトコルを含む）</td><td>LLM の行動を毎セッション同型に拘束する</td></tr>
+<tr><td class="k">⑥ 機械検査</td><td>各種検査スクリプト（台帳整合・語彙・スキーマ・参照整合）</td><td>構造の劣化を止める（詳細 → §5 機序 5）</td></tr>
+<tr><td class="k">⑦ 矯正学習</td><td>違反ログ・フィードバック群</td><td>同じ失敗を二度しない学習ループ。確定した規律は ⑤ へ昇格</td></tr>
+</table>
+
+<h3>図版 A：正本管理系統（三つ巴）</h3>
+<p class="note">Blue・Green・Yellow は相互拘束の環で、最強の層はない。White は中心の入り口で三頂点へ導き（点線）、三つ巴の全てが White に表現される。Red は Yellow からのみ出る出口。矛盾は必ずどれかの辺に現れ、解消は人間が行う。</p>
+<svg viewBox="0 0 980 470" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>図版A 正本管理系統の三つ巴</title>
+  <desc>Blue理論・Green規範・Yellow仕様の三頂点が相互拘束し、中心にWhite入り口、Yellowの下にRed出口。右に矛盾解消の流れを示す。</desc>
+  <defs><marker id="aA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#50565D"/></marker>
+  <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#B3402E"/></marker></defs>
+
+  <line x1="300" y1="102" x2="161" y2="330" stroke="#9AA0A6" stroke-width="2"/>
+  <line x1="300" y1="102" x2="441" y2="330" stroke="#9AA0A6" stroke-width="2"/>
+  <line x1="161" y1="332" x2="441" y2="332" stroke="#9AA0A6" stroke-width="2"/>
+  <line x1="300" y1="216" x2="300" y2="104" stroke="#C9982A" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="300" y1="216" x2="206" y2="332" stroke="#C9982A" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="300" y1="216" x2="394" y2="332" stroke="#C9982A" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="372" y="208" font-size="10" fill="#73716C">理論の裏打ち</text>
+  <text x="214" y="200" text-anchor="end" font-size="10" fill="#73716C">実現可能性</text>
+  <text x="214" y="214" text-anchor="end" font-size="10" fill="#73716C">の保証</text>
+  <text x="300" y="356" text-anchor="middle" font-size="10" fill="#73716C">実現</text>
+
+  <circle cx="300" cy="216" r="44" fill="#FAF7F0" stroke="#9AA0A6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="300" y="210" text-anchor="middle" font-size="11" font-weight="700">White</text>
+  <text x="300" y="226" text-anchor="middle" font-size="8.5" fill="#73716C">入り口・一般</text>
+  <text x="300" y="240" text-anchor="middle" font-size="8" fill="#73716C">「なぜやるか」</text>
+
+  <rect x="236" y="56" width="128" height="46" rx="8" fill="#E8EEF6" stroke="#3266A1" stroke-width="1.8"/>
+  <text x="300" y="76" text-anchor="middle" font-size="12" font-weight="700">Blue 理論</text>
+  <text x="300" y="93" text-anchor="middle" font-size="9" fill="#3C4147">研究者「なぜ成り立つ」</text>
+
+  <rect x="92" y="330" width="138" height="46" rx="8" fill="#EAF2EA" stroke="#3E7C4F" stroke-width="1.8"/>
+  <text x="161" y="350" text-anchor="middle" font-size="12" font-weight="700">Green 規範</text>
+  <text x="161" y="367" text-anchor="middle" font-size="9" fill="#3C4147">運用者「どう守る」</text>
+
+  <rect x="372" y="330" width="138" height="46" rx="8" fill="#FBF3D9" stroke="#C9982A" stroke-width="1.8"/>
+  <text x="441" y="350" text-anchor="middle" font-size="12" font-weight="700">Yellow 仕様</text>
+  <text x="441" y="367" text-anchor="middle" font-size="9" fill="#3C4147">実装者「何を作る」</text>
+
+  <line x1="441" y1="376" x2="441" y2="398" stroke="#B3402E" stroke-width="1.8" marker-end="url(#aR)"/>
+  <rect x="382" y="400" width="118" height="36" rx="7" fill="#F6E8E6" stroke="#B3402E"/>
+  <text x="441" y="417" text-anchor="middle" font-size="11" font-weight="700">Red 実装（出口）</text>
+  <text x="441" y="430" text-anchor="middle" font-size="8" fill="#9A3526">直接拘束は Yellow のみ</text>
+
+  <text x="600" y="48" font-size="12" font-weight="700">矛盾解消（顕在化は機械・解消は人間）</text>
+  <rect x="600" y="60" width="350" height="46" rx="8" fill="#FFFFFF" stroke="#9AA0A6"/>
+  <text x="612" y="80" font-size="10.5" fill="#3C4147">① 三辺のどこかに矛盾が出現</text>
+  <text x="612" y="97" font-size="9" fill="#73716C">相互拘束ゆえ隠れられない</text>
+  <line x1="775" y1="106" x2="775" y2="124" stroke="#50565D" stroke-width="2" marker-end="url(#aA)"/>
+  <rect x="600" y="124" width="350" height="46" rx="8" fill="#FFFFFF" stroke="#9AA0A6"/>
+  <text x="612" y="144" font-size="10.5" fill="#3C4147">② AI が検知し 3 観点の改修案を提示</text>
+  <text x="612" y="161" font-size="9" fill="#73716C">理論／規範／仕様それぞれの最適解</text>
+  <line x1="775" y1="170" x2="775" y2="188" stroke="#50565D" stroke-width="2" marker-end="url(#aA)"/>
+  <rect x="600" y="188" width="350" height="46" rx="8" fill="#FFFFFF" stroke="#9AA0A6"/>
+  <text x="612" y="208" font-size="10.5" fill="#3C4147">③ 人間が解消を判断（どちらを直すか）</text>
+  <text x="612" y="225" font-size="9" fill="#73716C">解消は常に人間</text>
+  <line x1="775" y1="234" x2="775" y2="252" stroke="#50565D" stroke-width="2" marker-end="url(#aA)"/>
+  <rect x="600" y="252" width="350" height="46" rx="8" fill="#FFFFFF" stroke="#9AA0A6"/>
+  <text x="612" y="272" font-size="10.5" fill="#3C4147">④ レコード「反映済み」だけが編集の入口</text>
+  <text x="612" y="289" font-size="9" fill="#73716C">未確定は確度タグ付きで正本に書ける</text>
+  <line x1="775" y1="298" x2="775" y2="316" stroke="#C9982A" stroke-width="2" marker-end="url(#aA)"/>
+  <rect x="600" y="316" width="350" height="40" rx="8" fill="#FBF3D9" stroke="#C9982A"/>
+  <text x="775" y="341" text-anchor="middle" font-size="11" font-weight="700" fill="#7A5C14">正本（三つ巴）に反映</text>
+</svg>
+
+<h3>図版 B：思考統合系統（シナプス）</h3>
+<p class="note">扱うのは<b>文書どうしの参照</b>。参照は三解像度で持つ（段落の一次参照 → 文書冒頭の参照ブロック → 参照マップ）。要旨層と検索エンジンは設計段階（点線）で実装は一括フェーズ。</p>
+<svg viewBox="0 0 980 500" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>図版B 思考統合系統（文書参照）</title>
+  <desc>左に参照の三解像度（段落→文書冒頭の参照ブロック→参照マップ・段落が正）、右に文書どうしの多対多の型付き参照グラフ、下に近傍トリガーと検索エンジン（設計）を示す。</desc>
+  <defs><marker id="bA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#50565D"/></marker>
+  <marker id="bU" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9A3526"/></marker></defs>
+
+  <text x="40" y="40" font-size="11.5" font-weight="700">参照の三解像度（段落が正・上は機械導出）</text>
+  <rect x="40" y="52" width="280" height="46" rx="7" fill="#FFFFFF" stroke="#9AA0A6"/><text x="180" y="72" text-anchor="middle" font-size="10" font-weight="700">参照マップ（全体の索引・逆引き）</text><text x="180" y="88" text-anchor="middle" font-size="8.5" fill="#73716C">全文書の関係を一望</text>
+  <rect x="40" y="136" width="280" height="46" rx="7" fill="#FFFFFF" stroke="#9AA0A6"/><text x="180" y="156" text-anchor="middle" font-size="10" font-weight="700">文書冒頭の参照ブロック</text><text x="180" y="172" text-anchor="middle" font-size="8.5" fill="#73716C">文書内の集約（ヘッダ）</text>
+  <rect x="40" y="220" width="280" height="46" rx="7" fill="#FBF3D9" stroke="#C9982A" stroke-width="2"/><text x="180" y="240" text-anchor="middle" font-size="10" font-weight="700">段落の参照（発生源・一次）</text><text x="180" y="256" text-anchor="middle" font-size="8.5" fill="#9A3526">文内参照＝正</text>
+  <line x1="180" y1="220" x2="180" y2="186" stroke="#9A3526" stroke-width="2" marker-end="url(#bU)"/><text x="190" y="206" font-size="8" fill="#9A3526">集約</text>
+  <line x1="180" y1="136" x2="180" y2="102" stroke="#9A3526" stroke-width="2" marker-end="url(#bU)"/><text x="190" y="122" font-size="8" fill="#9A3526">索引化</text>
+  <text x="40" y="286" font-size="9" fill="#73716C">食い違えば「段落が正・マップが古い」。二重管理にしない。</text>
+
+  <text x="360" y="40" font-size="11.5" font-weight="700">文書どうしの参照（多対多・型付き）</text>
+  <line x1="600" y1="92" x2="600" y2="206" stroke="#9AA0A6" stroke-width="1.6"/><text x="606" y="150" font-size="8" fill="#73716C">explains</text>
+  <line x1="488" y1="164" x2="556" y2="208" stroke="#9AA0A6" stroke-width="1.6"/><text x="500" y="190" font-size="8" fill="#73716C">explains</text>
+  <line x1="712" y1="164" x2="648" y2="208" stroke="#9AA0A6" stroke-width="1.6"/><text x="676" y="190" font-size="8" fill="#73716C">governs</text>
+  <line x1="660" y1="224" x2="728" y2="224" stroke="#9AA0A6" stroke-width="1.6"/><text x="668" y="218" font-size="8" fill="#73716C">defines</text>
+  <line x1="600" y1="240" x2="600" y2="282" stroke="#9AA0A6" stroke-width="1.6"/><text x="606" y="266" font-size="8" fill="#73716C">implements</text>
+  <line x1="760" y1="240" x2="652" y2="232" stroke="#9AA0A6" stroke-width="1.6" stroke-dasharray="4 3"/><text x="690" y="252" font-size="8" fill="#73716C">depends</text>
+
+  <rect x="540" y="60" width="120" height="32" rx="7" fill="#FFFFFF" stroke="#9AA0A6" stroke-width="1.6"/><text x="600" y="80" text-anchor="middle" font-size="9.5">white/01</text>
+  <rect x="400" y="132" width="120" height="32" rx="7" fill="#FFFFFF" stroke="#3266A1" stroke-width="1.6"/><text x="460" y="152" text-anchor="middle" font-size="9.5">blue/01</text>
+  <rect x="690" y="132" width="120" height="32" rx="7" fill="#FFFFFF" stroke="#3E7C4F" stroke-width="1.6"/><text x="750" y="152" text-anchor="middle" font-size="9.5">green/01</text>
+  <rect x="540" y="208" width="120" height="32" rx="7" fill="#FFFFFF" stroke="#C9982A" stroke-width="1.8"/><text x="600" y="228" text-anchor="middle" font-size="9.5">yellow/01</text>
+  <rect x="728" y="208" width="122" height="32" rx="7" fill="#FFFFFF" stroke="#C9982A" stroke-width="1.6"/><text x="789" y="228" text-anchor="middle" font-size="9.5">yellow/01a</text>
+  <rect x="540" y="282" width="120" height="32" rx="7" fill="#FFFFFF" stroke="#B3402E" stroke-width="1.6"/><text x="600" y="302" text-anchor="middle" font-size="9.5">red/01</text>
+  <text x="360" y="340" font-size="8.5" fill="#73716C">関係型: defines / implements / constrains / explains / governs / depends …</text>
+
+  <rect x="40" y="360" width="420" height="72" rx="8" fill="#FFFFFF" stroke="#9AA0A6"/>
+  <text x="54" y="384" font-size="10.5" font-weight="700">近傍トリガー</text>
+  <text x="54" y="404" font-size="9.5" fill="#3C4147">議論位置の近傍にある未解消レコードを自動提示</text>
+  <text x="54" y="421" font-size="9.5" fill="#9A3526" font-weight="700">＝関連知識の想起を機械化</text>
+
+  <rect x="490" y="360" width="460" height="124" rx="8" fill="none" stroke="#3266A1" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="504" y="382" font-size="11" font-weight="700">検索エンジン（補助・設計／一括フェーズで実装）</text>
+  <text x="504" y="404" font-size="9.5" fill="#3C4147">・SQLite 全文検索（FTS5）・段落単位インデックス・毎ビルド再生成</text>
+  <text x="504" y="424" font-size="9.5" fill="#3C4147">・返却＝該当段落の全文＋位置（doc › § › 段落）＋文書要旨</text>
+  <text x="504" y="444" font-size="9.5" fill="#3C4147">・チャネル＝ Bash＋SQLite（可搬）・結果は文脈へ直接返す</text>
+  <text x="504" y="466" font-size="9.5" fill="#9A3526" font-weight="700">→ 場所を知らなくても見つかる／正本未読の推論を止める（接地）</text>
+</svg>
+
+<h3>図版 C：思考状態系統（ステート管理 ＋ ToDo 管理）</h3>
+<p class="note">「直すべき箇所」を追うステート管理（記録台帳の状態遷移＋確度）と、「やる作業」を追う ToDo 管理を別建てで持つ。ToDo 管理は新設対象（点線）で実装は一括フェーズ。</p>
+<svg viewBox="0 0 980 440" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>図版C 思考状態系統</title>
+  <desc>上に記録台帳の状態遷移、中段に確度軸と種別、下段に関心ノードマップとToDo管理（新設・点線）を示す。</desc>
+  <defs><marker id="aC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#50565D"/></marker></defs>
+
+  <text x="36" y="40" font-size="12" font-weight="700">ステート管理：記録台帳の状態遷移</text>
+
+  <rect x="36" y="56" width="110" height="44" rx="8" fill="#FFFFFF" stroke="#23272E" stroke-width="1.8"/><text x="91" y="83" text-anchor="middle" font-size="11" font-weight="700">起票</text>
+  <rect x="210" y="56" width="110" height="44" rx="8" fill="#FFFFFF" stroke="#23272E" stroke-width="1.8"/><text x="265" y="83" text-anchor="middle" font-size="11" font-weight="700">議論中</text>
+  <rect x="384" y="56" width="176" height="44" rx="8" fill="#FBF3D9" stroke="#C9982A" stroke-width="2"/><text x="472" y="79" text-anchor="middle" font-size="11" font-weight="700">反映済み</text><text x="472" y="93" text-anchor="middle" font-size="8" fill="#9A3526">唯一の編集入口</text>
+  <rect x="624" y="56" width="110" height="44" rx="8" fill="#FFFFFF" stroke="#9AA0A6" stroke-width="1.8"/><text x="679" y="83" text-anchor="middle" font-size="11" font-weight="700">陳腐化</text>
+  <rect x="210" y="146" width="110" height="38" rx="8" fill="#FFFFFF" stroke="#9AA0A6" stroke-width="1.8"/><text x="265" y="170" text-anchor="middle" font-size="10.5" font-weight="700">未決保留</text>
+  <rect x="624" y="146" width="110" height="38" rx="8" fill="#FFFFFF" stroke="#9AA0A6" stroke-width="1.8"/><text x="679" y="170" text-anchor="middle" font-size="10.5" font-weight="700">再開</text>
+
+  <line x1="146" y1="78" x2="208" y2="78" stroke="#50565D" stroke-width="2" marker-end="url(#aC)"/>
+  <line x1="320" y1="78" x2="382" y2="78" stroke="#50565D" stroke-width="2" marker-end="url(#aC)"/><text x="351" y="70" text-anchor="middle" font-size="8" fill="#73716C">解消</text>
+  <line x1="560" y1="78" x2="622" y2="78" stroke="#50565D" stroke-width="2" marker-end="url(#aC)"/><text x="591" y="70" text-anchor="middle" font-size="8" fill="#73716C">時を経て</text>
+  <line x1="265" y1="100" x2="265" y2="144" stroke="#50565D" stroke-width="2" marker-end="url(#aC)"/><text x="272" y="126" font-size="8" fill="#73716C">保留</text>
+  <line x1="679" y1="100" x2="679" y2="144" stroke="#50565D" stroke-width="2" marker-end="url(#aC)"/>
+  <path d="M679 184 L679 198 L175 198 L175 78 L208 78" fill="none" stroke="#50565D" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#aC)"/><text x="430" y="193" text-anchor="middle" font-size="8" fill="#73716C">再開で復活検討</text>
+
+  <text x="36" y="218" font-size="11" font-weight="700">確度（状態と直交・揺れ戻し可）</text>
+  <rect x="36" y="228" width="84" height="28" rx="6" fill="#FFFFFF" stroke="#9AA0A6"/><text x="78" y="246" text-anchor="middle" font-size="10">仮置き</text>
+  <text x="128" y="246" font-size="12" fill="#73716C">⇄</text>
+  <rect x="146" y="228" width="84" height="28" rx="6" fill="#FFFFFF" stroke="#9AA0A6"/><text x="188" y="246" text-anchor="middle" font-size="10">有力</text>
+  <text x="238" y="246" font-size="12" fill="#73716C">⇄</text>
+  <rect x="256" y="228" width="84" height="28" rx="6" fill="#FBF3D9" stroke="#C9982A"/><text x="298" y="246" text-anchor="middle" font-size="10" font-weight="700">確定</text>
+
+  <text x="560" y="234" font-size="9.5" fill="#3C4147">種別 6: 矛盾・要補正・要改善・</text>
+  <text x="560" y="250" font-size="9.5" fill="#3C4147">未決論点・執筆要求・設計検討</text>
+
+  <rect x="36" y="284" width="420" height="132" rx="10" fill="#FFFFFF" stroke="#23272E" stroke-width="1.8"/>
+  <text x="50" y="308" font-size="11.5" font-weight="700">関心ノードマップ（T-xxx）</text>
+  <text x="50" y="330" font-size="9.5" fill="#3C4147">・現在位置 ＋ 戻り先候補</text>
+  <text x="50" y="350" font-size="9.5" fill="#3C4147">・操作 5: 開始／分岐／飛び／結論／戻る</text>
+  <text x="50" y="370" font-size="9.5" fill="#3C4147">・遷移時のみ追記</text>
+  <text x="50" y="392" font-size="9.5" fill="#73716C">現在地の最終権威は人間</text>
+
+  <rect x="510" y="284" width="430" height="132" rx="10" fill="none" stroke="#9A3526" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="524" y="308" font-size="11.5" font-weight="700" fill="#1A1A1A">ToDo 管理（新設・ステート管理と別建て）</text>
+  <text x="524" y="330" font-size="9.5" fill="#3C4147">・タスク＝行為（優先・着手・完了）</text>
+  <text x="524" y="350" font-size="9.5" fill="#3C4147">・レコードを参照できる（欠陥と無関係なタスクも）</text>
+  <text x="524" y="370" font-size="9.5" fill="#3C4147">・実体＝永続ファイル or 台帳の別ビュー</text>
+  <text x="524" y="392" font-size="9.5" fill="#9A3526" font-weight="700">・現状は未整備 → 一括フェーズで新設</text>
+</svg>
+
+<h2>§3　運用シーケンス（時間軸）</h2>
+<p class="note">系統が「何があるか（構造）」なら、シーケンスは「いつ動かすか（運用）」。⑤ 行動規律系統の運用面。途上整頓は区切りで LLM が能動提案し、フル終了は 1 日の終わりや重要な区切りで回して構造をフレッシュに保つ。</p>
+<svg viewBox="0 0 980 310" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>§3 運用シーケンス</title>
+  <desc>開始→作業⇄途上整頓（軽）→終了（フル）の時間軸。フル終了が機械検査と思考状態を回して構造をフレッシュに保つ。</desc>
+  <defs><marker id="oS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#50565D"/></marker></defs>
+
+  <rect x="24" y="48" width="216" height="54" rx="10" fill="#FFFFFF" stroke="#23272E" stroke-width="2"/>
+  <text x="132" y="71" text-anchor="middle" font-size="12" font-weight="700">開始シーケンス</text>
+  <text x="132" y="90" text-anchor="middle" font-size="8.5" fill="#73716C">セッション開始時</text>
+
+  <rect x="270" y="48" width="168" height="54" rx="10" fill="#FFFFFF" stroke="#23272E" stroke-width="2"/>
+  <text x="354" y="71" text-anchor="middle" font-size="12" font-weight="700">作業</text>
+  <text x="354" y="90" text-anchor="middle" font-size="8.5" fill="#73716C">議論・反映</text>
+
+  <rect x="470" y="48" width="210" height="54" rx="10" fill="#F4EFE3" stroke="#C9982A" stroke-width="2"/>
+  <text x="575" y="71" text-anchor="middle" font-size="12" font-weight="700">途上整頓（軽）</text>
+  <text x="575" y="90" text-anchor="middle" font-size="8.5" fill="#9A3526">区切りで LLM が提案</text>
+
+  <rect x="712" y="48" width="244" height="54" rx="10" fill="#23272E"/>
+  <text x="834" y="71" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">終了シーケンス（フル）</text>
+  <text x="834" y="90" text-anchor="middle" font-size="8.5" fill="#C7CCD4">1 日の終わり・重要区切り</text>
+
+  <line x1="240" y1="69" x2="268" y2="69" stroke="#50565D" stroke-width="2" marker-end="url(#oS)"/>
+  <line x1="438" y1="63" x2="468" y2="63" stroke="#50565D" stroke-width="2" marker-end="url(#oS)"/>
+  <line x1="468" y1="89" x2="438" y2="89" stroke="#50565D" stroke-width="2" marker-end="url(#oS)"/>
+  <text x="453" y="42" text-anchor="middle" font-size="8" fill="#73716C">区切りごと</text>
+  <line x1="680" y1="69" x2="710" y2="69" stroke="#50565D" stroke-width="2" marker-end="url(#oS)"/>
+
+  <text x="30" y="132" font-size="9" fill="#3C4147">読み込み順:</text>
+  <text x="30" y="148" font-size="9" fill="#73716C">CLAUDE.md → 記録 → ノードマップ</text>
+  <text x="30" y="164" font-size="9" fill="#73716C">→ 違反/文体 → 台帳</text>
+
+  <text x="276" y="132" font-size="9" fill="#3C4147">・議論</text>
+  <text x="276" y="148" font-size="9" fill="#3C4147">・中間 memo 先行</text>
+  <text x="276" y="164" font-size="9" fill="#3C4147">・反映（承認制）</text>
+
+  <text x="478" y="132" font-size="9" fill="#3C4147">・現在位置を更新</text>
+  <text x="478" y="148" font-size="9" fill="#3C4147">・未保存を memo</text>
+  <text x="478" y="164" font-size="9" fill="#3C4147">・取りこぼし確認 ・再開キーワード</text>
+  <text x="478" y="180" font-size="9" fill="#9A3526">・重い処理はしない</text>
+
+  <text x="718" y="132" font-size="9" fill="#3C4147">・整合検査</text>
+  <text x="718" y="148" font-size="9" fill="#3C4147">・台帳 ＋ check_records</text>
+  <text x="718" y="164" font-size="9" fill="#3C4147">・発言 verification</text>
+  <text x="718" y="180" font-size="9" fill="#3C4147">・PDF 提案 ・再開テキスト</text>
+
+  <line x1="834" y1="196" x2="800" y2="244" stroke="#50565D" stroke-width="2" marker-end="url(#oS)"/>
+  <rect x="540" y="248" width="416" height="46" rx="8" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="556" y="270" font-size="9.5" fill="#3C4147">⑥ 機械検査・③ 思考状態（台帳）を回し</text>
+  <text x="556" y="286" font-size="9.5" fill="#9A3526" font-weight="700">構造をフレッシュに保つ</text>
+</svg>
+
+<h2>§4　狙い — なぜこの構造なのか</h2>
+<p class="note">4 つの狙い。それぞれを「どう実現するか」は §5 の対応する機序に置く。</p>
+<p><b>① 知能の継続性。</b>§1 の三断絶それぞれに対応する系統を持つ — セッション切れには④記憶系統、圧縮には圧縮対策プロトコル、モデル交代には申し送り文書と⑤行動プロトコル系統。</p>
+<p><b>② 一人の思考者の外部支援。</b>跳躍し、行き来し、確定を先延ばしにして振り返る思考様式は創造の源泉だが、揮発性の対話とは相性が悪い。だから現在位置（関心ノードマップ）・確度（ラベル）・却下理由（deprecated/）を構造で保持する（実現 → §5 機序 4）。</p>
+<p><b>③ 知能差の構造的補償。</b>上位モデルにしかできない仕事を、データ・台本・機械検査・分業へ移し続けることで、より安いモデルが同じ品質で働ける範囲を広げる（手段 → §5 機序 6）。</p>
+<p><b>④ トークン経済。</b>真の通貨は「人間が納得するまでの 1 ターン」。推論を節約し、節約した分を対話の質に回す（節約の具体は §5 機序 5・6、効果は §6）。</p>
+
+<h2>§5　機序 — どう動くか</h2>
+<p class="note">「自律成長」とは、リポジトリを<b>使うこと自体</b>が構造を密にする性質を指す。誰かが手を止めて整備するのではなく、仕事の副産物が変換規則によって必ず構造の一部になる。機序 1〜5 が成長を、機序 6 が低コスト化を担う。</p>
+
+<svg viewBox="0 0 980 348" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#50565D"/></marker>
+  <marker id="arg2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C9982A"/></marker></defs>
+  <rect x="30" y="60" width="200" height="180" rx="12" fill="#FFFFFF" stroke="#23272E" stroke-width="2"/>
+  <text x="130" y="88" text-anchor="middle" font-size="13" font-weight="700">出来事（毎セッション）</text>
+  <g font-size="11" fill="#3C4147">
+    <text x="50" y="116">・設計の決定</text>
+    <text x="50" y="138">・矛盾や未決の発見</text>
+    <text x="50" y="160">・ルール違反</text>
+    <text x="50" y="182">・案の却下</text>
+    <text x="50" y="204">・新しい語の必要</text>
+    <text x="50" y="226">・話題の遷移</text>
+  </g>
+  <line x1="230" y1="150" x2="290" y2="150" stroke="#50565D" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="295" y="60" width="200" height="180" rx="12" fill="#F4EFE3" stroke="#C9982A" stroke-width="2.5"/>
+  <text x="395" y="88" text-anchor="middle" font-size="13" font-weight="700">変換規則（強制）</text>
+  <g font-size="10.5" fill="#3C4147">
+    <text x="313" y="116">・中間 memo 先行</text>
+    <text x="313" y="138">・発見の全数レコード化</text>
+    <text x="313" y="160">・違反ログへの記録</text>
+    <text x="313" y="182">・deprecated/ への保管</text>
+    <text x="313" y="204">・承認用語集への追加</text>
+    <text x="313" y="226">・遷移時のみ台帳追記</text>
+  </g>
+  <line x1="495" y1="150" x2="555" y2="150" stroke="#50565D" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="560" y="60" width="200" height="180" rx="12" fill="#FFFFFF" stroke="#23272E" stroke-width="2"/>
+  <text x="660" y="88" text-anchor="middle" font-size="13" font-weight="700">構造への定着</text>
+  <g font-size="10.5" fill="#3C4147">
+    <text x="578" y="116">memo → 仕様（承認制）</text>
+    <text x="578" y="138">R-xxxx + 近傍トリガー</text>
+    <text x="578" y="160">violation_log → ルール</text>
+    <text x="578" y="182">負の知識（再提案防止）</text>
+    <text x="578" y="204">語彙の 1:1 正準</text>
+    <text x="578" y="226">T-xxx（戻り先の保証）</text>
+  </g>
+  <line x1="760" y1="150" x2="820" y2="150" stroke="#50565D" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="825" y="95" width="130" height="110" rx="12" fill="#23272E"/>
+  <text x="890" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">次セッションの</text>
+  <text x="890" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">読み込み</text>
+  <text x="890" y="178" text-anchor="middle" font-size="10" fill="#C7CCD4">開始シーケンス</text>
+  <path d="M890 206 L890 308 L130 308 L130 246" fill="none" stroke="#C9982A" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arg2)"/>
+  <text x="500" y="291" text-anchor="middle" font-size="12" font-weight="700" fill="#C9982A">行動がより正確になる → 次の出来事の質が上がる（成長ループ）</text>
+  <text x="500" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9A3526">検査機械が全行程を監視：変換漏れ・参照切れ・語彙逸脱はビルド失敗（成長の単調性を保証）</text>
+</svg>
+
+<h3>機序 1: 出来事の全数変換（→ ②結合・③動態・④記憶）</h3>
+<p>核心は、セッション中に起こりうる出来事の<b>すべての型に、構造への変換先が定義されている</b>ことにある。決定は中間 memo を経て仕様へ、発見は記録台帳へ、違反は違反ログへ、却下は理由ごと deprecated/ へ、新語は承認用語集へ、話題の遷移は関心ノードマップへ。変換は LLM の善意に任せず、終了時チェックリスト・合図語・自動検出パターンが<b>強制</b>する。だから仕事をするほど構造は必ず密になる。</p>
+
+<h3>機序 2: 矛盾の強制顕在化と人間による解消（→ ①三つ巴・最重要）</h3>
+<p>正本三層（Blue・Green・Yellow）が相互拘束の環であるため、<b>矛盾は隠れられず必ずどれかの辺に現れる</b>。最強の層が無いのは欠陥ではなく機能である — 階層で勝者を機械的に決めれば矛盾は一瞬で「解消」できるが、負けた層に宿っていた正しさが黙って消える。三つ巴はそれを許さない。扱いは: ① AI は<b>検知・指摘と改修案の提示まで</b>（理論・規範・仕様それぞれの観点で最適解を並べる）、② どちらを直すかの解消判断は<b>常に人間</b>、③ 全過程はレコードで管理し「反映済み」だけが正本編集の入口、④ 未確定は暫定タグ付きで正本に書く（禁止は「無印の未確定」のみ）。これにより正本は端から端まで筋が通ったまま確定を先延ばしにできる。<b>顕在化は機械、解消は人間</b> — この矛盾解消系が構造全体の最強の補強である。</p>
+
+<h3>機序 3: 想起の機械化（→ ②結合）</h3>
+<p>蓄積するだけでは死蔵される。結合系統が双方向参照と近傍トリガーで「いま議論している場所の近くに未解消の何かがある」を能動的に提示する。LLM が思い出すのではなく<b>構造が思い出させる</b> — これが下位モデルでも文脈を保てる最大の理由である。</p>
+
+<h3>機序 4: 非破壊性（→ ③動態）</h3>
+<p>成長が破壊を伴えば成長ではない。原文記録（発言は解釈と分離して原文で残す）・確度ラベル（未確定を未確定のまま書ける）・追記専用の台帳（ID 再利用なし）・却下の保存（消さずに移す）が「過去の思考を上書きしない」ことを保証する。振り返りが正規の思考様式である人間にとって、戻れる構造は前提条件である。</p>
+
+<h3>機序 5: 劣化の防止（→ ⑥検査機械）</h3>
+<p>文書群は放置すれば腐る — 参照が切れ、語彙が割れ、台帳が現実とズレる。これを止めるのが<b>各プロジェクトが自前で持つ検査スクリプト群</b>（参照整合・語彙出現・台帳整合・スキーマ・差分照合）である。いずれも推論を要しない定型判定なので、LLM に都度やらせず<b>スクリプトに焼く</b> — 一度書けば毎回ゼロトークンで、人間や LLM の目より正確に走る。品質は入り口の差し戻しループで作り、出口の検査は正常時には沈黙し、鳴ったら「正規の経路の外から手が入った」警報になる。</p>
+
+<h3>機序 6: 知能差の補償（→ コスト低減）</h3>
+<p>狙い③の実現手段。三つの手で「上位モデルでなければできない場面」を減らす。</p>
+<p><b>(a) 生成のスクリプト化。</b>プレゼンテーションや HTML は正本（マニフェスト）からスクリプトで機械生成し、LLM は<b>引数を与えることに徹する</b>。生成に推論を使わないので安いモデルでも品質が落ちない。これは本構造に限らず、<b>どのプロジェクトでも繰り返す定型作業（文書生成・整形・変換・集計）はまずスクリプト化を検討し、できるものは LLM 生成からスクリプトへ移す</b>のを運用の既定とする。</p>
+<p><b>(b) 分業（書籍編集チーム型）。</b>各工程を前段とは別の「新鮮な目」に渡し、判断の要る工程だけ上位に集める。座席（役割）を固定の配役表で持つので、座る人（モデル）が替わっても工程は止まらない。具体的な配役と編集シーケンスは §8。</p>
+
+<p><b>(c) 検品手段も推論レスへ。</b>校正は LLM に全文を読ませて指摘させるより<b>差分（diff）で行うほうが圧倒的に安く正確</b>になる。読む対象が変わった箇所だけに絞られ、見落としが構造的に起きず、消費トークンは変更量に比例するだけ。「人手や LLM の検品を機械的な比較に置き換えられないか」を各工程で問うこと自体が、補償の主要な手筋である。詳しい編集シーケンスは §8。</p>
+
+<div class="quote">究極の方向: 「賢いモデルでなければできない場面」を工程から一つずつ消していく。残るのは思考者の跳躍を受け止める対話だけになり、それ以外はすべて選択・穴埋め・検査になる。これは対象プロジェクト本体の思想 — 「実行に至っては機械的に決まっていた方が安全」— の、製造工程自身への適用である。</div>
+
+<h2>§6　観測された効果（実測・実証）</h2>
+<table>
+<tr><th>効果</th><th>根拠</th></tr>
+<tr><td class="k">圧縮を跨いだ継続</td><td>文脈圧縮の発生後も、関心ノードマップ・セッション記録・中間 memo により、検収作業の途中位置から正確に再開できた</td></tr>
+<tr><td class="k">モデル交代への耐性</td><td>Fable 5 の突然の停止に対し、申し送り文書 + 既存の正本群で後継への引き継ぎが構成できた（制作フローには停止以前から「ディレクター退役時は後継が代行」と規定）</td></tr>
+<tr><td class="k">同一違反の非再発</td><td>違反ログ + 開始時の読み込み義務により、記録済み違反の同型再発が抑止されている</td></tr>
+<tr><td class="k">下位モデルの品質床</td><td>配役実験の実測: 決まった計画内で執筆する下位モデルは校正ゼロ。判断を台本に移すほどモデル差が出力差にならない</td></tr>
+<tr><td class="k">トークンの節約</td><td>遅延ロード + 語彙の 1:1 正準化 + 推論ゼロの機械変換（正本 → 各媒体）。変換に LLM を使わない分が対話に回る</td></tr>
+</table>
+
+<h2>§7　オーケストレーション（運用モードと層ルーティング）</h2>
+<p class="note">背後でエージェントの役割・順序・受け渡しを制御することを<b>マルチエージェント・オーケストレーション</b>と呼ぶ。どのモデルがどの仕事に就くかは、自信度のような曖昧な内部値では決めず、<b>書く対象の層</b>で決定的に振り分ける（自信度は正しさの指標として信頼できず、較正も悪いため）。実装すべき基本機能。</p>
+
+<h3>7-1　層ルーティング（層 → 編成）</h3>
+<table>
+<tr><th>層</th><th>モード／編成</th><th>主体</th><th>理由</th></tr>
+<tr><td class="k">Blue 理論 / Yellow 仕様</td><td>仕様執筆（エスカレーション）</td><td>Opus 主 → 難所は Fable・Noly 承認</td><td>難ロジックと不可逆性が集中</td></tr>
+<tr><td class="k">Green 規範</td><td>仕様執筆（Fable 不要）</td><td>Opus 主 ＋ 人間判断</td><td>恣意性が高く、成果物を人間が判断しやすい</td></tr>
+<tr><td class="k">White 概念</td><td>出版執筆（配役パイプライン）</td><td>編集→執筆→校正→校閲→組版</td><td>概念・解説で発信物に近い</td></tr>
+<tr><td class="k">Red 実装選択</td><td>通常</td><td>Opus 主</td><td>拘束力がなく低リスク</td></tr>
+<tr><td class="k">Memo</td><td>通常</td><td>任意</td><td>備忘</td></tr>
+</table>
+<p>承認が要る三つ巴（Blue・Green・Yellow）のうち、難ロジックと不可逆性が集中する <b>Blue・Yellow だけ Fable</b>。書く対象の層を見れば編成が決まるので、曖昧な閾値判定が要らない。</p>
+
+<h3>7-2　二つの執筆モード</h3>
+<table>
+<tr><th></th><th>仕様執筆モード</th><th>出版執筆モード</th></tr>
+<tr><td class="k">目的</td><td>正本を練る（設計対話）</td><td>正本から発信物を作る</td></tr>
+<tr><td class="k">主体</td><td>人間 ⇄ Opus 主・難所のみ Fable</td><td>配役パイプライン（編集→執筆→校正→校閲→組版）</td></tr>
+<tr><td class="k">新鮮な目</td><td>使わない（対話が主・評価する現物がまだ無い）</td><td>各段で受け渡す（現物を別の目が評価）</td></tr>
+<tr><td class="k">矛盾解消</td><td>三つ巴＋人間がその場で</td><td>校閲で正本照合</td></tr>
+<tr><td class="k">終了・保存</td><td>文脈を持つ当該モデルが終了シーケンス</td><td>制度更新（焼き込み）</td></tr>
+<tr><td class="k">機械</td><td>check_records・語彙・参照整合</td><td>スキーマ・字数・幾何・clamp ＋ 機械的出版</td></tr>
+</table>
+
+<h3>7-3　エスカレーション規則（難所だけ Fable）</h3>
+<p>閾は<b>自信度を使わない</b>。観測できるトリガーの和集合で上げる。</p>
+<ul>
+  <li>対象が <b>Blue / Yellow</b>（層ルーティング）</li>
+  <li>ユーザーが重要視するセクション・論点（フラグ）</li>
+  <li>正本の根拠を引けない・依存が深く分岐する（難所の代理シグナル）</li>
+  <li>人間の合図</li>
+  <li>検査・校閲で落ちた（事後の引き上げ）</li>
+</ul>
+<svg viewBox="0 0 980 470" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>§7-3 エスカレーション判定フロー</title>
+  <desc>左の三つ巴で Blue/Yellow を点線で囲み難所の層として示す。中央のひし形で対象が Blue/Yellow か・ユーザー指定か・正本根拠を引けないかを順に判定し、いずれか Yes は左の Fable へ、すべて No は右の Opus へ。検査・校閲で落ちたら事後に Fable へ引き上げる。自信度では判定しない。</desc>
+  <defs><marker id="ya" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#50565D"/></marker>
+  <marker id="yg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C9982A"/></marker>
+  <marker id="yr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#B3402E"/></marker></defs>
+
+  <text x="120" y="28" text-anchor="middle" font-size="11" font-weight="700">正本系（三つ巴）</text>
+  <line x1="120" y1="72" x2="64" y2="188" stroke="#9AA0A6" stroke-width="1.6"/>
+  <line x1="120" y1="72" x2="176" y2="188" stroke="#9AA0A6" stroke-width="1.6"/>
+  <line x1="64" y1="188" x2="176" y2="188" stroke="#9AA0A6" stroke-width="1.6"/>
+  <circle cx="120" cy="140" r="18" fill="#FAF7F0" stroke="#9AA0A6" stroke-width="1.4" stroke-dasharray="3 2"/><text x="120" y="143" text-anchor="middle" font-size="8.5" font-weight="700">White</text>
+  <circle cx="120" cy="72" r="30" fill="none" stroke="#B3402E" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <circle cx="176" cy="188" r="30" fill="none" stroke="#B3402E" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <circle cx="120" cy="72" r="22" fill="#E8EEF6" stroke="#3266A1" stroke-width="1.6"/><text x="120" y="76" text-anchor="middle" font-size="9.5" font-weight="700">Blue</text>
+  <circle cx="64" cy="188" r="22" fill="#EAF2EA" stroke="#3E7C4F" stroke-width="1.6"/><text x="64" y="192" text-anchor="middle" font-size="9.5" font-weight="700">Green</text>
+  <circle cx="176" cy="188" r="22" fill="#FBF3D9" stroke="#C9982A" stroke-width="1.6"/><text x="176" y="192" text-anchor="middle" font-size="9.5" font-weight="700">Yellow</text>
+  <text x="120" y="234" text-anchor="middle" font-size="9.5" fill="#9A3526" font-weight="700">Blue・Yellow＝難所の層</text>
+  <line x1="120" y1="240" x2="120" y2="254" stroke="#B3402E" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#yr)"/>
+
+  <rect x="24" y="256" width="240" height="150" rx="12" fill="#F6E8E6" stroke="#B3402E" stroke-width="2"/>
+  <text x="144" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#1A1A1A">Fable に委譲（難所）</text>
+  <rect x="40" y="298" width="96" height="24" rx="6" fill="#E8EEF6" stroke="#3266A1"/><text x="88" y="315" text-anchor="middle" font-size="9.5" font-weight="700">Blue 理論</text>
+  <rect x="148" y="298" width="96" height="24" rx="6" fill="#FBF3D9" stroke="#C9982A"/><text x="196" y="315" text-anchor="middle" font-size="9.5" font-weight="700">Yellow 仕様</text>
+  <text x="144" y="346" text-anchor="middle" font-size="10" fill="#3C4147">難ロジック・不可逆</text>
+  <text x="144" y="368" text-anchor="middle" font-size="10" fill="#3C4147">Fable が起案 → Noly が承認</text>
+  <text x="144" y="392" text-anchor="middle" font-size="9.5" fill="#9A3526" font-weight="700">三つ巴のうち Blue・Yellow だけ</text>
+
+  <rect x="440" y="24" width="240" height="40" rx="10" fill="#FFFFFF" stroke="#23272E" stroke-width="2"/>
+  <text x="560" y="49" text-anchor="middle" font-size="11.5" font-weight="700">書く対象（入口＝Opus が受ける）</text>
+  <line x1="560" y1="64" x2="560" y2="86" stroke="#50565D" stroke-width="2" marker-end="url(#ya)"/>
+
+  <polygon points="560,86 648,122 560,158 472,122" fill="#F4EFE3" stroke="#C9982A" stroke-width="1.8"/>
+  <text x="560" y="118" text-anchor="middle" font-size="10" font-weight="700">対象は</text>
+  <text x="560" y="134" text-anchor="middle" font-size="10" font-weight="700">Blue / Yellow？</text>
+  <line x1="560" y1="158" x2="560" y2="200" stroke="#50565D" stroke-width="2" marker-end="url(#ya)"/>
+  <text x="568" y="184" font-size="9" fill="#73716C">No</text>
+
+  <polygon points="560,202 648,238 560,274 472,238" fill="#F4EFE3" stroke="#C9982A" stroke-width="1.8"/>
+  <text x="560" y="234" text-anchor="middle" font-size="10" font-weight="700">ユーザーが</text>
+  <text x="560" y="250" text-anchor="middle" font-size="10" font-weight="700">重要と指定？</text>
+  <line x1="560" y1="274" x2="560" y2="316" stroke="#50565D" stroke-width="2" marker-end="url(#ya)"/>
+  <text x="568" y="300" font-size="9" fill="#73716C">No</text>
+
+  <polygon points="560,316 654,356 560,396 466,356" fill="#F4EFE3" stroke="#C9982A" stroke-width="1.8"/>
+  <text x="560" y="352" text-anchor="middle" font-size="9.5" font-weight="700">正本根拠を引けない</text>
+  <text x="560" y="368" text-anchor="middle" font-size="9.5" font-weight="700">／依存が深く分岐？</text>
+  <line x1="654" y1="356" x2="742" y2="356" stroke="#50565D" stroke-width="2" marker-end="url(#ya)"/>
+  <text x="690" y="348" font-size="9" fill="#73716C">No</text>
+
+  <rect x="744" y="330" width="200" height="52" rx="10" fill="#EAF1FA" stroke="#3266A1" stroke-width="2"/>
+  <text x="844" y="354" text-anchor="middle" font-size="12" font-weight="700">Opus 主（通常）</text>
+  <text x="844" y="371" text-anchor="middle" font-size="8.5" fill="#3C4147">White / Red も Opus 主</text>
+
+  <line x1="472" y1="122" x2="266" y2="300" stroke="#C9982A" stroke-width="2" marker-end="url(#yg)"/>
+  <text x="480" y="112" font-size="9" fill="#C9982A" font-weight="700">Yes</text>
+  <line x1="472" y1="238" x2="266" y2="330" stroke="#C9982A" stroke-width="2" marker-end="url(#yg)"/>
+  <text x="480" y="228" font-size="9" fill="#C9982A" font-weight="700">Yes</text>
+  <line x1="466" y1="356" x2="266" y2="360" stroke="#C9982A" stroke-width="2" marker-end="url(#yg)"/>
+  <text x="474" y="346" font-size="9" fill="#C9982A" font-weight="700">Yes</text>
+
+  <path d="M844 382 L844 430 L144 430 L144 408" fill="none" stroke="#B3402E" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#yr)"/>
+  <text x="490" y="424" text-anchor="middle" font-size="9.5" fill="#B3402E" font-weight="700">検査・校閲で落ちたら Fable へ引き上げ（事後）</text>
+
+  <text x="490" y="456" text-anchor="middle" font-size="9.5" fill="#9A3526" font-weight="700">自信度では判定しない（層・指定・代理シグナル・人間・検査失敗で決める）</text>
+</svg>
+<p class="note"><b>Green（規範）を Fable 対象に含めない理由</b>: 運用規範はプロジェクトの性質により恣意的に決まり、成果物を人間が判断しやすい。最上位の推論を当てる必要がない。</p>
+
+<p><b>委譲の向きの一般則</b>: 上へ＝難ロジック（Fable）／横・下へ＝現物だけで判断できる検品（新鮮な目）／渡さない＝必要な情報が暗黙の文脈にあり失敗が不可逆なもの（intake・終了シーケンスの判断）／機械へ＝決定的な検査。漏れ・過剰が出たら表を更新する（⑦ 矯正学習・前例集と同じ。最初は粗く、運用で締まる）。</p>
+
+<h2>§8　出版系（プレゼン／HTML パブリッシュ）</h2>
+<p class="note">正本から発信物（プレゼン・HTML・論文）を作る仕組み。人間の判断を前半のゲートに集約し、生成はスクリプトが担う。配役は §5 機序6 と同じ。</p>
+
+<h3>8-1　編集シーケンスと配役</h3>
+<p>各工程を<b>前段とは別の「新鮮な目」</b>に渡す。<b>理由</b>: 担当は自分の出力に対しては癖・思い込み・推論の連鎖が見えにくく、自分では見落としを検出できない。前段を知らない別の担当に渡せば、その盲点を外から拾える。判断（編集・校閲）は最上位、執筆は上位、機械的な校正・組版は中下位とスクリプトに割り当てる。座席（役割）を固定するので、座る人（モデル）が替わっても工程は止まらない（オーケストレーションの全体像は §7）。</p>
+<table>
+<tr><th>工程</th><th>担当</th><th>新鮮な目</th><th>仕事</th></tr>
+<tr><td class="k">編集（構成計画）</td><td class="k">Fable</td><td>人間インタビュー下</td><td>三つ巴で拘束された内容から案を練り、人間と合意。デザインパターンの制約に従い「何をどこに配置するか」の指示書を書く</td></tr>
+<tr><td class="k">執筆</td><td class="k">Opus</td><td>編集と別</td><td>三つ巴で拘束された内容から執筆。余計な推論による創作をさせない</td></tr>
+<tr><td class="k">校正</td><td class="k">Sonnet</td><td>執筆と別</td><td>内容の可否は判断しない。誤字脱字・語調統一に限り diff で校正指図を作り適用。構成計画の制約に準拠しているかも調べ、準拠する変更は行う</td></tr>
+<tr><td class="k">校閲</td><td class="k">Fable</td><td>校正と別</td><td>三つ巴で拘束された内容への準拠性、外部情報とのファクトチェック。ハルシネーション防止に寄与する</td></tr>
+<tr><td class="k">組版</td><td class="k">Haiku</td><td>—</td><td>出来上がった原稿とデザイン指示書から組版スクリプトを起動して出版する</td></tr>
+</table>
+<svg viewBox="0 0 980 530" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>§8-1 編集シーケンス（新鮮な目の受け渡し）</title>
+  <desc>人間インタビュー下の編集(Fable)から、執筆(Opus)・校正(Sonnet)・校閲(Fable)・組版(Haiku)へ、各段を別の新鮮な目に渡す縦パイプライン。差し戻しと焼き込みの成長ループ、機械検査の常時監視を伴う。</desc>
+  <defs><marker id="ea" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#50565D"/></marker>
+  <marker id="er" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#B3402E"/></marker>
+  <marker id="eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C9982A"/></marker></defs>
+
+  <g font-size="10">
+    <rect x="40" y="18" width="12" height="12" rx="2" fill="#C9982A"/><text x="56" y="28">人間</text>
+    <rect x="110" y="18" width="12" height="12" rx="2" fill="#B3402E"/><text x="126" y="28">Fable</text>
+    <rect x="190" y="18" width="12" height="12" rx="2" fill="#3266A1"/><text x="206" y="28">Opus</text>
+    <rect x="270" y="18" width="12" height="12" rx="2" fill="#7A5CA6"/><text x="286" y="28">Sonnet</text>
+    <rect x="360" y="18" width="12" height="12" rx="2" fill="#3E7C4F"/><text x="376" y="28">Haiku</text>
+    <rect x="440" y="18" width="12" height="12" rx="2" fill="#6B7280"/><text x="456" y="28">機械</text>
+  </g>
+
+  <rect x="40" y="70" width="210" height="54" rx="10" fill="#F4EFE3" stroke="#C9982A" stroke-width="2"/>
+  <text x="145" y="92" text-anchor="middle" font-size="12" font-weight="700">人間</text>
+  <text x="145" y="110" text-anchor="middle" font-size="9" fill="#73716C">依頼・インタビュー・合意・確定</text>
+
+  <rect x="290" y="70" width="400" height="54" rx="10" fill="#F6E8E6" stroke="#B3402E" stroke-width="2"/>
+  <text x="310" y="92" font-size="12" font-weight="700" fill="#1A1A1A">編集（構成計画）｜Fable</text>
+  <text x="310" y="110" font-size="9" fill="#3C4147">三つ巴から案 → 人間と合意・配置指示書を書く</text>
+  <rect x="290" y="158" width="400" height="54" rx="10" fill="#EAF1FA" stroke="#3266A1" stroke-width="2"/>
+  <text x="310" y="180" font-size="12" font-weight="700">執筆｜Opus</text>
+  <text x="310" y="198" font-size="9" fill="#3C4147">三つ巴から執筆・余計な推論による創作をさせない</text>
+  <rect x="290" y="246" width="400" height="54" rx="10" fill="#F0EAF7" stroke="#7A5CA6" stroke-width="2"/>
+  <text x="310" y="268" font-size="12" font-weight="700">校正｜Sonnet</text>
+  <text x="310" y="286" font-size="9" fill="#3C4147">誤字脱字・語調・制約準拠を diff で適用（内容可否は見ない）</text>
+  <rect x="290" y="334" width="400" height="54" rx="10" fill="#F6E8E6" stroke="#B3402E" stroke-width="2"/>
+  <text x="310" y="356" font-size="12" font-weight="700" fill="#1A1A1A">校閲｜Fable</text>
+  <text x="310" y="374" font-size="9" fill="#3C4147">三つ巴準拠・ファクトチェック・ハルシネーション防止</text>
+  <rect x="290" y="422" width="400" height="54" rx="10" fill="#EAF2EA" stroke="#3E7C4F" stroke-width="2"/>
+  <text x="310" y="444" font-size="12" font-weight="700">組版｜Haiku → 出版</text>
+  <text x="310" y="462" font-size="9" fill="#3C4147">組版スクリプトを起動して出版・★人間が確定</text>
+
+  <g stroke="#50565D" stroke-width="2">
+    <line x1="490" y1="124" x2="490" y2="156" marker-end="url(#ea)"/>
+    <line x1="490" y1="212" x2="490" y2="244" marker-end="url(#ea)"/>
+    <line x1="490" y1="300" x2="490" y2="332" marker-end="url(#ea)"/>
+    <line x1="490" y1="388" x2="490" y2="420" marker-end="url(#ea)"/>
+  </g>
+  <text x="500" y="143" font-size="8" fill="#73716C">新鮮な目</text>
+  <text x="500" y="231" font-size="8" fill="#73716C">新鮮な目</text>
+  <text x="500" y="319" font-size="8" fill="#73716C">新鮮な目</text>
+  <text x="500" y="407" font-size="8" fill="#73716C">新鮮な目</text>
+
+  <line x1="250" y1="88" x2="288" y2="88" stroke="#C9982A" stroke-width="2" marker-end="url(#ea)"/>
+  <line x1="288" y1="106" x2="250" y2="106" stroke="#C9982A" stroke-width="2" marker-end="url(#ea)"/>
+  <text x="269" y="68" text-anchor="middle" font-size="8" fill="#9A3526" font-weight="700">往復・合意</text>
+
+  <path d="M290 360 L24 360 L24 184 L288 184" fill="none" stroke="#B3402E" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#er)"/>
+  <text x="16" y="280" text-anchor="middle" font-size="9" fill="#B3402E" font-weight="700" transform="rotate(-90 16 280)">差し戻し（内容→編集 / 制約→執筆）</text>
+
+  <path d="M690 449 L946 449 L946 92 L692 92" fill="none" stroke="#C9982A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#eg)"/>
+  <text x="958" y="270" text-anchor="middle" font-size="9" fill="#C9982A" font-weight="700" transform="rotate(90 958 270)">焼き込みで次回の床が上がる</text>
+
+  <text x="365" y="506" text-anchor="middle" font-size="9.5" fill="#6B7280" font-weight="700">⑥ 機械検査が全工程を監視（検査ループ・警告ゼロまで自走）</text>
+</svg>
+
+<h3>8-2　パターン管理（レイアウト・オブジェクト・デザイン）</h3>
+<p>発信物は 5 層で構成し、3 つの体系を一元管理しない（互いに ID 参照のみ持つ）。</p>
+<ul>
+  <li><b>部品体系</b>: プリミティブ（text / shape / image / chart）→ アトム（役割 4 分類）→ オブジェクト O-01〜（飛び級禁止・下層を 1 段ずつ参照）</li>
+  <li><b>レイアウト体系</b>: L-01〜（枠の分割・grid / mirror / 枠 ID）</li>
+  <li><b>デザインパターン体系</b>: D-xx（レイアウト枠 × オブジェクト ＋ スロット制約。中身は ID 参照だけを持つ）</li>
+</ul>
+<p>制約（局所 1〜7・総量バジェット・入れ子深さ）は検査器が機械判定する。超過はエラーにせず代替を案内し、規律外の一点物は figure（手作り SVG）へ逃がす。色は意味役割トークンのみで持ち、実色はテーマコンフィグが解決する（テーマ差し替えで一括リスキン）。</p>
+
+<h3>8-3　機械的出版（マニフェスト → スクリプト）</h3>
+<p>正本＝マニフェスト。pptx と HTML はその射影で、スクリプトが生成する。<b>変換に推論を使わない（トークンゼロ）</b>ので、LLM は引数（マニフェスト）を書くだけ。逆変換もレンダラー経由でのみ成立する。</p>
+<svg viewBox="0 0 980 190" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>§8-3 機械的出版</title>
+  <desc>マニフェスト（正本）からスクリプトが pptx と HTML を生成する。推論ゼロ。</desc>
+  <defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#50565D"/></marker></defs>
+  <rect x="30" y="56" width="230" height="70" rx="10" fill="#FBF3D9" stroke="#C9982A" stroke-width="2"/>
+  <text x="145" y="84" text-anchor="middle" font-size="12.5" font-weight="700">マニフェスト（正本）</text>
+  <text x="145" y="104" text-anchor="middle" font-size="9.5" fill="#73716C">LLM はここに引数を書く（JSON/YAML）</text>
+  <line x1="260" y1="91" x2="320" y2="91" stroke="#50565D" stroke-width="2" marker-end="url(#pa)"/>
+  <rect x="324" y="56" width="230" height="70" rx="10" fill="#23272E"/>
+  <text x="439" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">生成スクリプト</text>
+  <text x="439" y="104" text-anchor="middle" font-size="9.5" fill="#C7CCD4">推論ゼロ・デザイン正準を同梱</text>
+  <line x1="554" y1="74" x2="624" y2="60" stroke="#50565D" stroke-width="2" marker-end="url(#pa)"/>
+  <line x1="554" y1="108" x2="624" y2="122" stroke="#50565D" stroke-width="2" marker-end="url(#pa)"/>
+  <rect x="628" y="38" width="200" height="42" rx="9" fill="#FFFFFF" stroke="#23272E" stroke-width="1.8"/><text x="728" y="64" text-anchor="middle" font-size="12" font-weight="700">pptx</text>
+  <rect x="628" y="102" width="200" height="42" rx="9" fill="#FFFFFF" stroke="#23272E" stroke-width="1.8"/><text x="728" y="128" text-anchor="middle" font-size="12" font-weight="700">HTML</text>
+  <text x="439" y="160" text-anchor="middle" font-size="9.5" fill="#9A3526" font-weight="700">変換に LLM 不要 ＝ トークンゼロ／検査器が出口で番人</text>
+</svg>
+
+<h2>§9　導入 — 新規プロジェクトへどう据えるか</h2>
+
+<h3>9-1　ブートストラップ（事前問診 ASK）</h3>
+<p>この構造が初期から有益に働いたのは、対象プロジェクトに三つ巴の素材（理論・規範・仕様）が<b>あらかじめ揃っていた</b>特殊事情に支えられている。通常の新規プロジェクトにそれは無い。空のフォルダに構造を置いても、正本三層が空では相互拘束が働かず、矛盾解消も成長ループも始動しない。だから導入時には、構造を据える<b>前に</b>「三つ巴の種」を採取する事前問診を行う。最低限、次の 4 問:</p>
+<ul class="ask">
+  <li><b>このプロジェクトの概念・達成したい目標は何か</b> → <b>White 相当の種</b>（中心・入り口）</li>
+  <li><b>目標の達成に必要な理論は何か</b> → <b>Blue 相当の種</b>（理論・設計意図）</li>
+  <li><b>目標が達成されたとき守るべき規範は何か</b> → <b>Green 相当の種</b>（運用規範）</li>
+  <li><b>目標の達成に必要な機能は何か</b> → <b>Yellow 相当の種</b>（正準仕様）</li>
+</ul>
+<p>Red（実装選択）は Yellow から自動導出できるため初期問診の対象外でよい。4 つの種が三つ巴の三頂点と中心の初期内容になり、以後は §5 の成長ループが回り始める。<b>問診なしの設置は、三つ巴が空回りする最大の落とし穴</b>である。</p>
+
+<h3>9-2　推奨ツール</h3>
+<p class="note">具体的な製品名を挙げるが、役割が満たせれば代替可。各環境に固有の設定（リポジトリの置き場所・同期の有無など）は本書に書かず、運用側のメモに分ける。</p>
+
+<p><b>基盤（まったくゼロの環境から）。</b>白紙の端末でも、次の順に用意すれば構造は回り始める。</p>
+<ul>
+  <li><b>対話アプリ（Claude デスクトップ/ブラウザ版）</b> — LLM との対話とファイル操作の入り口・司令塔。作業フォルダを 1 つ渡すところから始まる</li>
+  <li><b>Web ブラウザ（Chrome / Edge / Safari など）</b> — 閲覧・ホスティング・URL を開く。既に入っていることが多い</li>
+  <li><b>テキスト/コードエディタ（VS Code 推奨）</b> — 文書とスクリプトの閲覧・手直し・差分の目視。ユーザーは「読む・たまに直す」だけで、書くのは LLM</li>
+  <li><b>作業フォルダ</b> — 文書群の置き場。1 つ選んで対話アプリに渡すだけ</li>
+</ul>
+<p class="note">最短経路: ブラウザを用意 → 対話アプリに作業フォルダを渡す → VS Code で同じフォルダを開く。以下は安全と効率を足す増設。</p>
+
+<p><b>増設（安全と効率）。</b></p>
+<ul>
+  <li><b>Git ＋ GitHub（最優先）</b> — 差分（diff）が出口安全装置の完成形になり、経路外の手・破損・再生成漏れが一目で見える。コミット/タグ = 確定点の物理化、ブランチ = 振り返りの安全網、pre-commit フック = 出力前検査の置き場所（検査忘れが物理的に不可能になる）。<b>ユーザーが触るのは GitHub Desktop の画面か、履歴・差分の Web ページ URL だけ</b></li>
+  <li><b>タスクランナー（just / make）</b> — 「ビルド → 検査 → 検品」を <code>just build</code> のような数語にまとめ、手順の記憶を不要にする（LLM が叩く）</li>
+  <li><b>CI（GitHub Actions）</b> — push のたびに検査群を自動実行。どのモデルが作業しても品質の床が同じになる（ユーザーは緑/赤の結果 URL を見るだけ）</li>
+  <li><b>閲覧ツール（Obsidian）</b> — 相互参照のグラフ表示・バックリンクで文書群を俯瞰する。思考者が自分の知識を見渡す道具（VS Code の Markdown プレビューで足りれば不要）</li>
+  <li><b>文書変換（pandoc）</b> — Markdown → PDF の書き出しを 1 コマンドにし、書式を毎回同じにする（LLM が叩く）</li>
+  <li><b>索引の自動再生成（SQLite など）</b> — 正本（テキストの式）から派生索引を機械生成。手で触らないから正本とズレない（LLM が叩く）</li>
+</ul>
+
+<div class="quote"><b>運用の基礎: コマンドは全て LLM が打つ。</b>ユーザーが触るのは GUI と URL だけにする。これは非エンジニアへの配慮であると同時に<b>エンジニアにとっても利点</b>になる。定型操作（コミット整形・差分整形・フック整備）を LLM に委ね、人間は「どの変更を採るか」の判断に集中できる。役割は「人間は決める／LLM は打つ／機械は検査する」で一貫する。<br><br><b>注意</b>: Git の作業領域を自動同期フォルダ（Dropbox 等）の直下に置くと、同期サービスが <code>.git</code> 内部を部分的・順不同に複製してリポジトリを壊すことがある。正本は GitHub 側に置き、ローカルは作業コピーと割り切るのが安全。</div>
+
+<h3>9-3　この構造自体のスキル化（検討中）</h3>
+<p>9-1 の事前問診・9-2 のツール導入・本構造の運用（開始/終了シーケンス・検収手順・検査の回し方）を、再利用可能なスキルとして焼くことを検討している。実現すれば、新規プロジェクトに「フォルダを渡す → スキル起動 → 事前問診 4 問 → 初期正本生成 → 検査スクリプト雛形の配置」までを定型手順として配れる。本構造が一つのプロジェクトの工夫に留まらず、環境にもモデルにも依存しない形で外へ持ち出せるようになる。</p>
+
+<h2>§10　将来取り組むべき ToDo</h2>
+<p class="note">原理: モデルの知能に頼っている部分を、データ・台本・機械検査・分業のどれかに移す。残るギャップは ①解釈・②判断・④文脈保持 と ⑤モデル交代。<b>③自己監視は構造（⑥機械検査・⑦矯正学習・§8 新鮮な目）で解決済みのため項目なし</b>。§1〜§9 で実装される項目（二段納品＝§8／エスカレーション閾＝§7／事前問診・初期正本生成＝§9）も除いてある。</p>
+<ul class="todo">
+  <li class="grp">① 解釈の差を埋める</li>
+  <li><b>曖昧度トリガー</b> — 指示語のみの文・新出概念・一文の方針転換を検出したら、実装前の解釈確認を機械的に必須化する</li>
+  <li><b>用語集の意味拡充</b> — 承認用語集に定義・使い分け・誤用例を付ける（誤用例こそ下位モデルの教材）</li>
+  <li><b>ノード別の復元ファイル一覧</b> — 関心ノードマップの各ノードに「戻るとき読むファイル」を持たせ、文脈復元を機械化する</li>
+  <li class="grp">② 判断の差を埋める</li>
+  <li><b>判断の前例集</b> — 「この場面でこう判断した・理由」を蓄積（違反ログの陽性版。下位モデルは前例照合に強い）</li>
+  <li><b>セッション台本</b> — 検収会／実装／執筆／棚卸の各種別に標準進行表を張る</li>
+  <li><b>発話の型の拡充</b> — 問い・選択肢提示・確認の型を定義（台本があれば人格が安定する）</li>
+  <li class="grp">④ 文脈保持の差を埋める</li>
+  <li><b>所見サイドカー + 文書ステートマシン</b>（設計済み・ユーザー回答待ち） — 文書の確度と LLM の所見を構造で持つ</li>
+  <li><b>意思のステートマシン</b>（合否待ち） — 「振り返り中」を正規状態にし、振り返りの誤処理を防ぐ</li>
+  <li><b>コンテキスト予算の数値ルール</b> — 編集ファイル数の上限・圧縮兆候での中間クローズを数値で決める</li>
+  <li class="grp">⑤ モデル交代への備え</li>
+  <li><b>着任試験</b> — 新モデル着任時に理解確認の設問へ答えさせ、ユーザーが採点してから実務に入れる</li>
+</ul>
+
+<footer>
+執筆: Fable 5 ／ 監修・確定: Noly　｜　2026-06-13　｜　関連: docs/00_document-management.md（三つ巴モデルの正本）／ docs/00_operating-rules.md §9（記録台帳）
+</footer>
+</body>
+</html>
